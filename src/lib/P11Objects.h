@@ -74,6 +74,8 @@ protected:
 	bool isModifiable();
 };
 
+void setP11DataValueAttributeModifiable();
+
 class P11DataObj : public P11Object
 {
 public:

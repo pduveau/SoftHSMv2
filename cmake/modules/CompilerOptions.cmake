@@ -304,9 +304,11 @@ elseif(WITH_CRYPTO_BACKEND MATCHES "^openssl(-(v3|v1|libressl|awslc))?$")
     set(WITH_OPENSSL 1)
     set(WITH_OPENSSL_BACKEND "${CMAKE_MATCH_2}")
 
-    include(FindOpenSSL)
     if(NOT OPENSSL_FOUND)
-        message(FATAL_ERROR "Failed to find OpenSSL!")
+		include(FindOpenSSL)
+		if(NOT OPENSSL_FOUND)
+			message(FATAL_ERROR "Failed to find OpenSSL!")
+		endif()
     endif()
 
     set(CRYPTO_INCLUDES ${OPENSSL_INCLUDE_DIR})

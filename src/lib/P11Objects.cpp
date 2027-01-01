@@ -335,6 +335,17 @@ P11DataObj::P11DataObj()
 	initialized = false;
 }
 
+// NOTE: There is no mention in the PKCS#11 v2.40 spec that for a Data
+//  Object the CKA_VALUE attribute may be modified after creation!
+//  Therefore, by default, we assume it is not allowed to change the CKA_VALUE
+//  attribute of a Data Object.
+CK_ULONG P11DataValueAttributeIncheck = 0;
+
+void setP11DataValueAttributeModifiable() {
+	//DEBUG_MSG("Switch Value attribute of Data objet to modifiable.");
+	P11DataValueAttributeIncheck = P11Attribute::ck8;
+}
+
 // Add attributes
 bool P11DataObj::init(OSObject *inobject)
 {
@@ -353,11 +364,7 @@ bool P11DataObj::init(OSObject *inobject)
 	// Create attributes
 	P11Attribute* attrApplication = new P11AttrApplication(osobject);
 	P11Attribute* attrObjectID = new P11AttrObjectID(osobject);
-	// NOTE: There is no mention in the PKCS#11 v2.40 spec that for a Data
-	//  Object the CKA_VALUE attribute may be modified after creation!
-	//  Therefore we assume it is not allowed to change the CKA_VALUE
-	//  attribute of a Data Object.
-	P11Attribute* attrValue = new P11AttrValue(osobject,0);
+	P11Attribute* attrValue = new P11AttrValue(osobject, P11DataValueAttributeIncheck);
 
 	// Initialize the attributes
 	if

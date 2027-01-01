@@ -473,11 +473,22 @@ CK_RV P11Attribute::update(Token* token, bool isPrivate, CK_VOID_PTR pValue, CK_
 			return updateAttr(token, isPrivate, pValue, ulValueLen, op);
 		}
 	}
+
 	// ck11  Can only be changed to CK_TRUE on a C_SetAttributeValue call; actual
 	//       enforcement happens in the specific attribute implementation.
 	if ((checks & ck11) == ck11)
 	{
 		if (OBJECT_OP_SET==op || OBJECT_OP_COPY==op)
+		{
+			return updateAttr(token, isPrivate, pValue, ulValueLen, op);
+		}
+	}
+
+	// ck12  Can only be changed to CK_FALSE on a C_SetAttributeValue call; actual
+	//       enforcement happens in the specific attribute implementation.
+	if ((checks & ck12) == ck12)
+	{
+		if (OBJECT_OP_SET == op || OBJECT_OP_COPY == op)
 		{
 			return updateAttr(token, isPrivate, pValue, ulValueLen, op);
 		}

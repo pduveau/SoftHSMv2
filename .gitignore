@@ -63,6 +63,10 @@ CMakeFiles
 .idea/
 .vscode/
 
+openssl/
+out64/
+tmp64/**
+
 # Specifics
 softhsm2.module
 src/bin/common/.dirstamp
