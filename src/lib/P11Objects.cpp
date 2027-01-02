@@ -339,11 +339,14 @@ P11DataObj::P11DataObj()
 //  Object the CKA_VALUE attribute may be modified after creation!
 //  Therefore, by default, we assume it is not allowed to change the CKA_VALUE
 //  attribute of a Data Object.
-CK_ULONG P11DataValueAttributeIncheck = 0;
+//  However, we allow the user to override this default behaviour by configuration.
+//  If the configuration value "data.value.ismodifiable" is set to true, then we
+//  allow the CKA_VALUE attribute of a Data Object to be modified after creation.
+CK_ULONG P11DataObj::valueAttributeIncheck = 0;
 
-void setP11DataValueAttributeModifiable() {
-	//DEBUG_MSG("Switch Value attribute of Data objet to modifiable.");
-	P11DataValueAttributeIncheck = P11Attribute::ck8;
+void P11DataObj::setValueAttributeModifiable() {
+	DEBUG_MSG("Switch Value attribute of Data object to modifiable.");
+	valueAttributeIncheck = P11Attribute::ck8;
 }
 
 // Add attributes
@@ -364,7 +367,7 @@ bool P11DataObj::init(OSObject *inobject)
 	// Create attributes
 	P11Attribute* attrApplication = new P11AttrApplication(osobject);
 	P11Attribute* attrObjectID = new P11AttrObjectID(osobject);
-	P11Attribute* attrValue = new P11AttrValue(osobject, P11DataValueAttributeIncheck);
+	P11Attribute* attrValue = new P11AttrValue(osobject, valueAttributeIncheck);
 
 	// Initialize the attributes
 	if

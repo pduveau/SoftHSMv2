@@ -74,8 +74,6 @@ protected:
 	bool isModifiable();
 };
 
-void setP11DataValueAttributeModifiable();
-
 class P11DataObj : public P11Object
 {
 public:
@@ -84,9 +82,12 @@ public:
 
 	// Add attributes
 	virtual bool init(OSObject *inobject);
+	
+	static void setValueAttributeModifiable();
 
 protected:
 	bool initialized;
+	static CK_ULONG valueAttributeIncheck;
 };
 
 class P11CertificateObj : public P11Object

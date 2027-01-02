@@ -665,8 +665,7 @@ CK_RV SoftHSM::C_Initialize(CK_VOID_PTR pInitArgs)
 	}
 
 	if (Configuration::i()->getBool("data.value.ismodifiable")) {
-		setP11DataValueAttributeModifiable();
-		DEBUG_MSG("Switch Value attribute of Data object to modifiable.");
+		P11DataObj::setValueAttributeModifiable();
 	}
 
 	sessionObjectStore = new SessionObjectStore();
